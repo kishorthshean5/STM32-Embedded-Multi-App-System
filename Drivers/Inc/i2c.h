@@ -1,0 +1,32 @@
+#ifndef I2C_H_
+#define I2C_H_
+
+#include <stdbool.h>
+#include "mcu.h"
+#include "gpio.h"
+
+// I2C bus connection
+typedef struct {
+	I2C_TypeDef *iface; //Interface registers I2C1-I2C4
+	Pin_t pinSDA; //MCU pin for SDA
+	Pin_t pinSCL; //MCU pin for SCL
+} I2C_Bus_t;
+
+extern I2C_Bus_t LeafyI2C;
+
+// I2C transfer record
+typedef struct I2C_Xfer_t {
+	I2C_Bus_t *bus; // Pointer to I2C bus structure
+	uint8_t addr; // 7 bit target address and read/write bit
+	uint8_t *data; // Pointer to data buffer
+	int size; // Number of bytes in transfer
+	bool stop; // Whether or no to issue a stop condition
+	volatile bool busy; // Busy indicator (queued or in progress)
+	struct I2C_Xfer_t *next; // Pointer to next transfer in queue
+} I2C_Xfer_t;
+
+void I2C_Enable(I2C_Bus_t bus);
+void I2C_Request(I2C_Xfer_t *p);
+void ServiceI2CRequests();
+
+#endif /* I2C_H_ */
