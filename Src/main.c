@@ -20,7 +20,7 @@ int main()
 {
 	ConfigureSysClk();
 
-	printf("Welcome to %c%c%c%d!\n", 67, 69, 71, 0xC40);
+	printf("Welcome to blank!\n");
 
 	// Initialize apps
 	Init_Alarm();
